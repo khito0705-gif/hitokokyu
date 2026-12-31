@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ひと呼吸</title>
+<style>
+:root{--bg:#12302f;--ink:#f3eee2;--soft:#a9c0b8;--accent:#f0b95b;--line:#3b5b57}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
+main{min-height:100vh;min-height:100dvh;max-width:480px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));display:flex}
+section{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+h1{font-size:24px;line-height:1.5;margin:0;font-weight:600;word-break:auto-phrase}
+h1:focus{outline:none}
+p{margin:0}.soft{color:var(--soft);font-size:15px}
+#breath{align-items:center;text-align:center}
+.ring{width:270px;height:270px;display:grid;place-items:center;position:relative}
+.ball{position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(.42);transition:transform 4s ease-in-out}
+.ball.in{transform:scale(1)}.ball.out{transition-duration:6s}
+#cue{position:relative;color:#12302f;font-size:21px;font-weight:600}
+button,a.btn{display:block;width:100%;min-height:56px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:17px;text-align:left;text-decoration:none;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#12302f;font-weight:600;text-align:center}
+a.btn{text-align:center;color:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.list{display:grid;gap:12px}
+#fact{font-size:18px;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.ball,.ball.in,.ball.out{transition:none;transform:scale(.7)}}
+</style>
+</head>
+<body>
+<main>
+<section id="breath">
+  <h1 tabindex="-1">ちょっと、ひと呼吸。</h1>
+  <div class="ring"><div class="ball" id="ball"></div><span id="cue" aria-live="polite">楽にして</span></div>
+  <p class="soft" id="left">3回だけ、円に合わせて</p>
+</section>
+<section id="why" hidden>
+  <h1 tabindex="-1">いま、何をしに開いた？</h1>
+  <div class="list" id="reasons">
+    <button>誰かに連絡・返信する</button>
+    <button>見たいものが決まっている</button>
+    <button>なんとなく</button>
+    <button>気づいたら開いてた</button>
+  </div>
+</section>
+<section id="trivia" hidden>
+  <p class="soft">今回のうんちく</p>
+  <h1 tabindex="-1" id="head"></h1>
+  <p id="fact"></p>
+  <button class="main" id="next">へぇ〜</button>
+</section>
+<section id="choose" hidden>
+  <h1 tabindex="-1">さて、どうする？</h1>
+  <p class="soft" id="reminder"></p>
+  <div class="list">
+    <button class="main" id="stop">今はやめておく</button>
+    <a class="btn" id="go" href="instagram://app">それでもインスタを開く</a>
+  </div>
+  <p class="soft" id="count"></p>
+</section>
+<section id="done" hidden>
+  <h1 tabindex="-1">いい選択。</h1>
+  <p>このままホーム画面に戻って、スマホを置いて大丈夫。</p>
+  <p class="soft" id="total"></p>
+</section>
+</main>
+<script>
+const FACTS=[
+["タコの心臓は3つある","血の色は青。酸素を運ぶ成分に、鉄ではなく銅が入っているから。"],
+["金星は、1日が1年より長い","1回自転するのに約243日。太陽のまわりを1周するのは約225日。"],
+["バナナは「ベリー」、いちごは違う","植物学の分類ではそうなる。いちごの表面の粒が、ひとつひとつ本当の果実。"],
+["ウォンバットのうんちは四角い","腸の壁の伸び方が場所によって違うため、サイコロのような形になる。"],
+["シャチはイルカの仲間","クジラ目マイルカ科。その中でいちばん大きい。"],
+["スコットランドの国獣はユニコーン","実在しない動物なのに、何百年も前から王家の紋章に使われている。"],
+["エッフェル塔は夏に背が伸びる","鉄が熱で膨らむため、最大で15cmほど高くなる。"],
+["キリンの首の骨は、人間と同じ7個","数は同じで、ひとつひとつがとても長い。"],
+["オックスフォード大学は、アステカの都より古い","大学では1096年に講義の記録がある。アステカの都の建設は1325年ごろ。"],
+["クレオパトラは、ピラミッドより月面着陸に近い時代の人","大ピラミッドは彼女の約2500年前、月面着陸は約2000年後。"],
+["ラッコには「ポケット」がある","脇の下の皮のたるみに、食べ物や貝を割る石をしまっておける。"],
+["フラミンゴは、灰色で生まれる","ピンク色は、エサに含まれる色素が体にたまったもの。"],
+["雷は、太陽の表面より熱い","雷の通り道は約3万℃。太陽の表面は約5500℃。"],
+["いま見えている太陽は、8分前の姿","光が地球に届くまでに約8分19秒かかる。"],
+["シロクマの肌は黒い","毛も実は白ではなく透明。光が散らばって白く見えている。"],
+["猫は甘さを感じない","甘みを感じるための遺伝子が働いていない。"],
+["蝶は足で味見をする","足に味を感じるセンサーがあり、葉にとまって卵を産む場所を選ぶ。"],
+["カモノハシは、紫外線を当てると光る","毛が青緑色に光ることが、2020年に報告された。"],
+["ナマケモノのトイレは、だいたい週に1回","そのためにわざわざ木から降りる種類もいる。"],
+["「サボる」はフランス語から来ている","元の言葉は「サボタージュ」。そこに「る」がついた。"],
+["「イクラ」はロシア語","ロシア語の「イクラ」は魚の卵全般のこと。キャビアも含まれる。"],
+["世界最古とされる会社は日本にある","大阪の金剛組。578年創業の、お寺や神社を建てる会社。"],
+["QRコードは日本生まれ","1994年にデンソーの開発チームが発表。もともとは自動車部品の管理用。"],
+["任天堂は花札の会社だった","創業は1889年。ファミコンが出る90年以上前。"],
+["水星より大きい「月」がある","木星の衛星ガニメデは、惑星である水星より直径が大きい。"],
+["土星は、水より軽い","平均の密度が水より小さい。巨大なプールがあれば浮く計算になる。"],
+["世界最大の砂漠は南極","砂漠かどうかは暑さではなく、雨や雪の少なさで決まる。"],
+["アメリカとロシアは、約4kmしか離れていない","ベーリング海峡に浮かぶ2つの島の間。日付変更線も通っている。"],
+["イルカは脳を半分ずつ眠らせる","残り半分は起きているので、泳ぎながら息つぎができる。"],
+["ダチョウの目は、脳より大きい","目玉の直径は約5cm。陸の動物で最大級。"],
+["消しゴムの前は、パンで消していた","鉛筆の字を消すのにパンが使われていた。木炭デッサンでは今も使う。"],
+["地球の木は、天の川の星より多い","木は約3兆本、星は1000億〜4000億個ほどと推定されている。"],
+["よく切ったトランプの並びは、たぶん史上初","52枚の並べ方は約8×10の67乗通り。地球の原子の数よりずっと多い。"]
+];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let s={};
+try{s=JSON.parse(localStorage.getItem("hitokokyu"))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("hitokokyu",JSON.stringify(s))}catch(e){}};
+const d=new Date(),today=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
+if(s.day!==today){s.day=today;s.visits=0}
+s.visits++;s.stops=s.stops||0;save();
+
+function show(id){
+  document.querySelectorAll("section").forEach(e=>e.hidden=e.id!==id);
+  scrollTo(0,0);$(id).querySelector("h1").focus();
+}
+// 全部見終わるまで同じうんちくは出さない
+function nextFact(){
+  s.deck=(s.deck||[]).filter(i=>i<FACTS.length);
+  if(!s.deck.length){
+    s.deck=FACTS.map((_,i)=>i);
+    for(let i=s.deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.deck[i],s.deck[j]]=[s.deck[j],s.deck[i]]}
+  }
+  const f=FACTS[s.deck.pop()];save();
+  $("head").textContent=f[0];$("fact").textContent=f[1];
+}
+async function breathe(){
+  await wait(1500);
+  for(let n=3;n>0;n--){
+    $("left").textContent=n===1?"これで最後":"あと"+n+"回";
+    $("ball").className="ball in";$("cue").textContent="吸って";await wait(4000);
+    $("ball").className="ball out";$("cue").textContent="吐いて";await wait(6000);
+  }
+  show("why");
+}
+$("reasons").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  $("reminder").textContent="開いた理由：「"+b.textContent+"」";
+  nextFact();show("trivia");
+};
+$("next").onclick=()=>{$("count").textContent="ここに来たのは、今日"+s.visits+"回目";show("choose")};
+$("stop").onclick=()=>{s.stops++;save();$("total").textContent="これまでに"+s.stops+"回、自分でやめられた。";show("done")};
+// インスタから次に戻ってきたとき、古い画面が残っていたら最初からにする
+let hiddenAt=0;
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)hiddenAt=Date.now();
+  else if(hiddenAt&&Date.now()-hiddenAt>60000)location.reload();
+});
+breathe();
+</script>
+</body>
+</html>
