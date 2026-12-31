@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex">
 <title>ひと呼吸</title>
 <style>
-:root{--bg:#12302f;--ink:#f3eee2;--soft:#a9c0b8;--accent:#f0b95b;--line:#3b5b57}
+:root{color-scheme:light dark;--bg:#fff;--ink:#0f1419;--soft:#68707a;--line:#dbdbdb;--grad:linear-gradient(45deg,#d9480f,#dc2743 35%,#c32a84 65%,#8134af)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#f5f5f5;--soft:#a8a8a8;--line:#363636}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
 main{min-height:100vh;min-height:100dvh;max-width:480px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));display:flex}
 section{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
 h1{font-size:24px;line-height:1.5;margin:0;font-weight:600;word-break:auto-phrase}
@@ -17,11 +18,11 @@ h1:focus{outline:none}
 p{margin:0}.soft{color:var(--soft);font-size:15px}
 #breath{align-items:center;text-align:center}
 .ring{width:270px;height:270px;display:grid;place-items:center;position:relative}
-.ball{position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:scale(.42);transition:transform 4s ease-in-out}
+.ball{position:absolute;inset:0;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e 22%,#d62976 52%,#962fbf 78%,#4f5bd5);transform:scale(.42);transition:transform 4s ease-in-out}
 .ball.in{transform:scale(1)}.ball.out{transition-duration:6s}
-#cue{position:relative;color:#12302f;font-size:21px;font-weight:600}
+#cue{position:relative;color:#fff;font-size:21px;font-weight:600}
 button,a.btn{display:block;width:100%;min-height:56px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:17px;text-align:left;text-decoration:none;cursor:pointer}
-button.main{background:var(--accent);border-color:var(--accent);color:#12302f;font-weight:600;text-align:center}
+button.main{background:var(--grad);border:0;color:#fff;font-weight:600;text-align:center}
 a.btn{text-align:center;color:var(--soft)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .list{display:grid;gap:12px}
@@ -34,7 +35,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 <section id="breath">
   <h1 tabindex="-1">ちょっと、ひと呼吸。</h1>
   <div class="ring"><div class="ball" id="ball"></div><span id="cue" aria-live="polite">楽にして</span></div>
-  <p class="soft" id="left">3回だけ、円に合わせて</p>
+  <p class="soft" id="left">2回だけ、円に合わせて</p>
 </section>
 <section id="why" hidden>
   <h1 tabindex="-1">いま、何をしに開いた？</h1>
@@ -127,7 +128,7 @@ function nextFact(){
 }
 async function breathe(){
   await wait(1500);
-  for(let n=3;n>0;n--){
+  for(let n=2;n>0;n--){
     $("left").textContent=n===1?"これで最後":"あと"+n+"回";
     $("ball").className="ball in";$("cue").textContent="吸って";await wait(4000);
     $("ball").className="ball out";$("cue").textContent="吐いて";await wait(6000);
